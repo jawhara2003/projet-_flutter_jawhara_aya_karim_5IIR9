@@ -1,0 +1,28 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "fitnessapp-8356c",
+          "appId": "1:147106841066:android:7507d1668aabb11e81f293",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "fitnessapp-8356c",
+          "configurations": {
+            "android": "1:147106841066:android:7507d1668aabb11e81f293",
+            "ios": "1:147106841066:ios:cb846854bb352ecb81f293",
+            "macos": "1:147106841066:ios:cb846854bb352ecb81f293",
+            "web": "1:147106841066:web:74fea30c91b4314a81f293",
+            "windows": "1:147106841066:web:40204cc576c9290881f293"
+          }
+        }
+      }
+    }
+  }
+}

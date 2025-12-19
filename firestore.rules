@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection - users can read/write their own document
+    match /users/{userId} {
+      // Allow read if authenticated and accessing own document
+      allow read: if request.auth != null && request.auth.uid == userId;
+      // Allow create if authenticated and creating own document
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Allow update if authenticated and updating own document
+      allow update: if request.auth != null && request.auth.uid == userId;
+      // Allow delete if authenticated and deleting own document
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // User goals collection - users can read/write their own goals
+    match /user_goals/{goalId} {
+      allow read, write: if request.auth != null && 
+        request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && 
+        request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Custom programs collection - users can read/write their own programs
+    match /custom_programs/{programId} {
+      allow read, write: if request.auth != null && 
+        request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && 
+        request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Fitness programs collection - all authenticated users can read
+    match /fitness_programs/{programId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only allow writes through admin/backend
+    }
+  }
+}
+
